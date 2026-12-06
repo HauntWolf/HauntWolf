@@ -711,3 +711,68 @@
       .map.globe-panel{height:440px;min-height:400px}
       .globe-map-2d .globe-widget{height:auto!important;aspect-ratio:1!important}
     }
+
+    .campaign-globe-panel{position:relative}
+    .campaign-globe-panel>.panel-title{gap:10px}
+    .campaign-globe-panel>.panel-title #campaignMapTitle{min-width:0}
+    .campaign-globe-panel>.panel-title #campaignMapNodeCount{margin-left:auto;white-space:nowrap}
+    .globe-view-launcher{position:static;z-index:7;display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;margin-left:8px;padding:5px 8px;border:1px solid rgba(215,244,119,.44);background:rgba(8,12,9,.92);color:#e8efd9;font:700 7px monospace;letter-spacing:.1em;text-decoration:none}
+    .globe-view-launcher:hover,.globe-view-launcher:focus-visible{border-color:#d7f477;background:rgba(215,244,119,.12);outline:2px solid rgba(215,244,119,.6);outline-offset:2px}
+    .globe-view-launcher svg{width:20px;height:20px;fill:none;stroke:#d7f477;stroke-width:1.2}
+    .globe-story-toggle,.globe-focus-back{display:none}
+
+    html.globe-focus-mode,html.globe-focus-mode body{width:100%;height:100%;min-height:100%;overflow:hidden}
+    html.globe-focus-mode body{background:#050705}
+    html.globe-focus-mode .field-effects,
+    html.globe-focus-mode .grid-bg,
+    html.globe-focus-mode .scroll-progress,
+    html.globe-focus-mode .boot,
+    html.globe-focus-mode .counterintel{display:none!important}
+    html.globe-focus-mode .shell{position:static;width:100%;max-width:none;height:100%;margin:0}
+    html.globe-focus-mode .shell>header,
+    html.globe-focus-mode .shell>footer,
+    html.globe-focus-mode main>section:not(#intel){display:none!important}
+    html.globe-focus-mode main{display:block;width:100%;height:100%;margin:0}
+    html.globe-focus-mode #intel{position:fixed;z-index:25;inset:0;display:block;width:100%;height:100dvh;margin:0;padding:0;overflow:hidden;border:0;background:#050705}
+    html.globe-focus-mode #intel>.campaign-banner,
+    html.globe-focus-mode .campaign-globe-panel>.panel-title,
+    html.globe-focus-mode .globe-view-launcher,
+    html.globe-focus-mode .campaign-archive-launcher,
+    html.globe-focus-mode .campaign-archive-picker,
+    html.globe-focus-mode .globe-legend{display:none!important}
+    html.globe-focus-mode .campaign-workspace{position:relative;display:block;width:100%;height:100%;margin:0;background:none}
+    html.globe-focus-mode .campaign-globe-panel{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0!important;border:0;background:transparent!important}
+    html.globe-focus-mode .map.globe-panel{position:absolute;inset:0;width:100%;height:100%!important;min-height:0!important;margin:0;border:0}
+    html.globe-focus-mode .globe-widget{width:100%!important;height:100%!important;max-width:none!important}
+    html.globe-focus-mode .globe-controls{bottom:16px}
+    html.globe-focus-mode .globe-data{left:390px;right:20px;top:22px}
+    html.globe-focus-mode .globe-country-label{left:390px;top:42px;max-width:38%}
+    html.globe-focus-mode .globe-imagery-credit{bottom:16px}
+    html.globe-focus-mode #mission{position:absolute;z-index:12;top:62px;bottom:16px;left:16px;display:flex;width:min(360px,calc(100vw - 32px));max-height:none;min-height:0;margin:0;padding:18px!important;overflow:hidden;border:1px solid rgba(215,244,119,.38);background:rgba(5,8,6,.94);box-shadow:0 18px 56px rgba(0,0,0,.62);backdrop-filter:blur(12px);transition:transform .28s ease,opacity .28s ease}
+    html.globe-focus-mode .globe-focus-back{display:flex;align-items:center;min-height:28px;margin:-4px 0 12px;color:#d7f477;font:700 8px monospace;letter-spacing:.12em;text-decoration:none}
+    html.globe-focus-mode .globe-focus-back:hover,html.globe-focus-mode .globe-focus-back:focus-visible{color:#fff;outline:1px solid #d7f477;outline-offset:3px}
+    html.globe-focus-mode .globe-story-toggle{position:absolute;z-index:15;top:14px;left:16px;display:flex;align-items:center;gap:8px;min-height:34px;padding:0 11px;border:1px solid rgba(215,244,119,.48);background:rgba(5,8,6,.95);color:#edf2e6;font:700 8px monospace;letter-spacing:.1em;cursor:pointer}
+    html.globe-focus-mode .globe-story-toggle:hover,html.globe-focus-mode .globe-story-toggle:focus-visible{border-color:#d7f477;color:#d7f477;outline:2px solid rgba(215,244,119,.5);outline-offset:2px}
+    html.globe-focus-mode .globe-story-toggle>span{color:#d7f477;font-size:12px}
+    html.globe-focus-mode .campaign-story-panel>.panel-title{flex:0 0 auto;margin:0;padding-bottom:10px;font-size:7px}
+    html.globe-focus-mode .campaign-tab-list{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 4px;overflow:visible}
+    html.globe-focus-mode .campaign-tab{flex:none;min-width:0;padding:7px 4px}
+    html.globe-focus-mode .campaign-tab strong{font-size:6px}
+    html.globe-focus-mode .campaign-tab small{font-size:5px}
+    html.globe-focus-mode .campaign-story-heading{flex:0 0 auto;padding:10px 2px}
+    html.globe-focus-mode .campaign-story-heading h2{margin:6px 0;font-size:16px}
+    html.globe-focus-mode .campaign-story-heading p{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4;font-size:9px}
+    html.globe-focus-mode .campaign-story-heading>b{font-size:6px}
+    html.globe-focus-mode #mission .campaign-list{flex:1 1 auto;min-height:80px;max-height:none;margin-top:8px;overflow:auto;overscroll-behavior:contain}
+    html.globe-focus-mode .campaign-archive,html.globe-focus-mode .mission-network{display:none}
+    html.globe-focus-mode #intel.globe-story-collapsed #mission{transform:translateX(calc(-100% - 34px));opacity:0;pointer-events:none}
+    html.globe-focus-mode #intel.globe-story-collapsed .globe-story-toggle{left:16px}
+    @media(max-width:560px){
+      .campaign-globe-panel>.panel-title #campaignMapNodeCount{display:none}
+      html.globe-focus-mode .globe-data{left:14px;right:14px;top:58px}
+      html.globe-focus-mode .globe-country-label{left:14px;top:78px;max-width:72%}
+      html.globe-focus-mode #mission{top:60px;left:12px;bottom:12px;width:min(350px,calc(100vw - 24px));padding:14px!important}
+      html.globe-focus-mode .globe-story-toggle{top:12px;left:12px}
+      html.globe-focus-mode .globe-controls{bottom:12px}
+      html.globe-focus-mode .globe-imagery-credit{bottom:60px;right:8px;max-width:60%}
+    }
