@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="assets/Haunt Wolf Emblem.png">
   <link rel="shortcut icon" type="image/png" href="assets/Haunt Wolf Emblem.png">
   <link rel="apple-touch-icon" href="assets/Haunt Wolf Emblem.png">
+  <script>if(new URLSearchParams(location.search).get('view')==='globe')document.documentElement.classList.add('globe-focus-mode')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -103,8 +104,9 @@
           <div class="campaign-banner-copy"><small>HAUNT WOLF // SEPARATE CAMPAIGN ARCHIVES · 2026</small><h2>GLOBAL <span>OPERATIONS</span></h2><p>Lima arsip cerita yang berdiri sendiri. Pilih kampanye untuk memuat rute dan berkasnya saja—node dari cerita lain tidak akan tercampur di globe.</p></div>
           <div class="campaign-banner-stats"><div><span>SEPARATE CAMPAIGNS</span><b>05 ARCHIVES</b></div><div><span>MAP MODES</span><b>2D / 3D · PAN · ZOOM</b></div><div><span>STORY DATA</span><b>LOCAL // FICTIONAL</b></div></div>
         </div>
+        <button class="globe-story-toggle" id="globeStoryToggle" type="button" aria-expanded="true" aria-controls="mission"><span aria-hidden="true">☰</span> MISSION INDEX</button>
         <div class="campaign-workspace">
-        <div class="intel-panel campaign-globe-panel"><div class="panel-title"><span id="campaignMapTitle">BLACK VEIL // CAMPAIGN GLOBE</span><span id="campaignMapNodeCount">LOCAL STORY DATA // 06 NODES</span></div>
+        <div class="intel-panel campaign-globe-panel"><div class="panel-title"><span id="campaignMapTitle">BLACK VEIL // CAMPAIGN GLOBE</span><span id="campaignMapNodeCount">LOCAL STORY DATA // 06 NODES</span><a class="globe-view-launcher" id="globeViewLauncher" href="index.html?view=globe&amp;campaign=black-veil#intel" aria-label="Buka tampilan globe layar penuh" title="Buka tampilan globe layar penuh"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5" ry="12"/><path d="M4 16h24M6.5 10h19M6.5 22h19"/></svg><span>FULL GLOBE</span></a></div>
           <button type="button" class="campaign-archive-launcher" id="campaignArchiveLauncher" aria-expanded="false" aria-controls="campaignArchivePicker"><span class="campaign-magnifier" aria-hidden="true"></span><span><b>CAMPAIGN ARCHIVE</b><small>CHOOSE A SEPARATE STORY FILE</small></span><i>OPEN INDEX ↗</i></button>
           <div class="campaign-archive-picker" id="campaignArchivePicker" hidden></div>
           <div class="map globe-panel" id="globePanel" role="group" aria-label="Peta interaktif untuk kampanye terpilih. Geser untuk menggeser peta, gunakan roda mouse atau kontrol untuk zoom, dan pilih node untuk membuka detail."><div class="globe-widget">
@@ -128,7 +130,7 @@
           <div class="globe-imagery-credit" role="note">Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community.</div>
         </div><div class="globe-legend"><span><i></i> ACTIVE CAMPAIGN NODES</span><span>SELECT A NODE TO OPEN A CHAPTER</span><span>FICTIONAL // LOCAL DATA</span></div></div>
         </div>
-        <div class="intel-panel campaign-story-panel" id="mission" tabindex="-1"><div class="panel-title"><span>CAMPAIGN ARCHIVE // SELECTED STORY</span><span id="campaignStoryCount">BLACK VEIL // 10 CHAPTERS</span></div>
+        <div class="intel-panel campaign-story-panel" id="mission" tabindex="-1"><a class="globe-focus-back" id="globeFocusBack" href="index.html?skipbrief=1&amp;campaign=black-veil#intel">← HAUNT WOLF // MAIN HQ</a><div class="panel-title"><span>CAMPAIGN ARCHIVE // SELECTED STORY</span><span id="campaignStoryCount">BLACK VEIL // 10 CHAPTERS</span></div>
           <div class="campaign-tab-list" id="campaignTabs" role="tablist" aria-label="Pilih satu dari lima arsip kampanye"></div>
           <div class="campaign-story-heading"><small id="campaignStoryClassification">CLASSIFIED CAMPAIGN</small><h2 id="campaignStoryTitle">OPERATION BLACK VEIL</h2><p id="campaignStorySummary"></p><b id="campaignStoryOutcome"></b></div>
           <div class="campaign-list campaign-table" id="campaignList" role="tabpanel" aria-label="Bab dalam kampanye terpilih"></div>
