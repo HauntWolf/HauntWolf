@@ -41,7 +41,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       bootBriefText.textContent=bootSelectedSector.brief;
       bootSkip.textContent=`OPEN ${bootSelectedSector.name} →`;
     }));
-    function finishBoot(destination=bootSelectedSector.id){
+    function finishBoot(destination=bootSelectedSector.id,focusDestination=true){
       if(bootFinished)return;
       bootFinished=true;boot.classList.add('done');
       document.documentElement.classList.remove('boot-active');
@@ -50,11 +50,12 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       startOperatorRenders();
       setTimeout(()=>{
         boot.hidden=true;
+        if(!focusDestination)return;
         const target=document.getElementById(destination);
         if(!target)throw new Error(`Boot destination not found: ${destination}`);
         target.focus({preventScroll:true});
         target.scrollIntoView({behavior:bootReducedMotion?'auto':'smooth',block:'start'});
-      },850);
+      },focusDestination?850:0);
     }
     bootSkip.addEventListener('click',()=>finishBoot());
     boot.addEventListener('keydown',event=>{if(event.key==='Escape')finishBoot()});
@@ -242,6 +243,9 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     if(!globeContext)throw new Error('Canvas 2D context is unavailable.');
     const globeRendererCanvas=document.getElementById('globeRenderer');
     const globePanel=document.getElementById('globePanel');
+    const globeRouteParams=new URLSearchParams(location.search);
+    const globeFocusMode=globeRouteParams.get('view')==='globe';
+    const skipBootBriefing=globeRouteParams.get('skipbrief')==='1';
     let globeGL=globeRendererCanvas.getContext('webgl',{alpha:true,antialias:true});
     const globeReducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const globePlayButton=document.getElementById('globePlay');
@@ -252,9 +256,9 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     const globeZoomIn=document.getElementById('globeZoomIn'),globeZoomOut=document.getElementById('globeZoomOut');
     const globeModeButton=document.getElementById('globeMode');
     const globeProjectionLabel=document.getElementById('globeProjectionLabel');
-    let globePlaying=!globeReducedMotion,globeRotationDirection=1,globeSpeed=1,globeRotation=0,lastGlobeFrameTime=null;
+    let globePlaying=!globeReducedMotion&&!globeFocusMode,globeRotationDirection=1,globeSpeed=1,globeRotation=0,lastGlobeFrameTime=null;
     let globeMode='3d',globeZoom=1,globePanX=0,globePanY=0,globeDragState=null,globeDragMoved=false;
-    let globeLibrary=null,globeLibraryHoverTarget=null,globeLibraryPointer={x:0,y:0};
+    let globeLibrary=null,globeLibraryHoverTarget=null,globeLibraryPointer={x:0,y:0},globeMissionFlightToken=0;
     let hoveredGlobeCountry=null,globeCountryHitSphere=null;
     let globeMinAltitude=.000011;
     const globeMaximumZoom=150000;
@@ -286,6 +290,12 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       const camera=globeLibrary.camera&&globeLibrary.camera();
       const controls=globeLibrary.controls&&globeLibrary.controls();
       if(camera&&controls){
+        if(globeFocusMode){
+          controls.enablePan=true;
+          controls.screenSpacePanning=true;
+          controls.minPolarAngle=0;
+          controls.maxPolarAngle=Math.PI;
+        }
         const radius=controls.minDistance-Math.max(.001,1.1*camera.near);
         camera.near=.001;
         camera.updateProjectionMatrix();
@@ -329,6 +339,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       scheduleGlobeDraw();
     });
     globeLeftButton.addEventListener('click',()=>{
+      globeMissionFlightToken++;
       globeRotationDirection=-1;
       if(globeLibrary&&globeMode==='3d'){
         const view=globeLibrary.pointOfView();
@@ -339,6 +350,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       scheduleGlobeDraw();
     });
     globeRightButton.addEventListener('click',()=>{
+      globeMissionFlightToken++;
       globeRotationDirection=1;
       if(globeLibrary&&globeMode==='3d'){
         const view=globeLibrary.pointOfView();
@@ -355,6 +367,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       syncGlobeLibraryControls();
     });
     function setGlobeZoom(value){
+      globeMissionFlightToken++;
       globeZoom=Math.max(.65,Math.min(globeMaximumZoom,value));
       globeCanvas.setAttribute('aria-valuetext',`${globeZoom.toFixed(1)}x zoom`);
       if(globeLibrary&&globeMode==='3d'){
@@ -374,6 +387,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     globeZoomIn.addEventListener('click',()=>setGlobeZoom(globeZoom*1.45));
     globeZoomOut.addEventListener('click',()=>setGlobeZoom(globeZoom/1.45));
     globeModeButton.addEventListener('click',()=>{
+      globeMissionFlightToken++;
       globeMode=globeMode==='3d'?'2d':'3d';
       globeModeButton.textContent=globeMode==='3d'?'3D':'2D';
       globeModeButton.setAttribute('aria-label',`Ganti ke tampilan peta ${globeMode==='3d'?'2D':'3D'}`);
@@ -484,8 +498,10 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       return{...campaign,chapters,nodes};
     });
     if(campaigns.length!==5||campaigns.some(campaign=>!campaign.nodes.length))throw new Error('Campaign archive data is incomplete.');
-    let activeCampaign=campaigns.find(campaign=>campaign.id==='black-veil');
+    const requestedCampaignId=globeRouteParams.get('campaign');
+    let activeCampaign=campaigns.find(campaign=>campaign.id===requestedCampaignId)||campaigns.find(campaign=>campaign.id==='black-veil');
     let globeTargets=activeCampaign.nodes;
+    let activeCampaignMissionIndex=-1;
     const globeViz=document.getElementById('globeViz');
     function buildLibraryArcs(nodes){
       return nodes.map((node,index)=>{
@@ -552,7 +568,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
         globeLibrary=window.Globe()(globeViz)
           .globeImageUrl('assets/earth-night.jpg')
           .bumpImageUrl('assets/earth-topology.png')
-          .globeTileEngineMaxLevel(19)
+          .globeTileEngineMaxLevel(21)
           .globeTileEngineUrl(navigator.onLine?globeImageryTileUrl:null)
           .backgroundColor('rgba(0,0,0,0)')
           .showAtmosphere(true)
@@ -563,7 +579,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
           .height(globePanel.clientHeight);
         const globeRenderer=globeLibrary.renderer&&globeLibrary.renderer();
         if(globeRenderer&&globeRenderer.setPixelRatio){
-          globeRenderer.setPixelRatio(Math.min(3,Math.max(1.5,(window.devicePixelRatio||1)*1.75)));
+          globeRenderer.setPixelRatio(Math.min(3.5,Math.max(2,(window.devicePixelRatio||1)*2)));
         }
         const globeMaterial=globeLibrary.globeMaterial&&globeLibrary.globeMaterial();
         if(globeMaterial){
@@ -585,6 +601,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
           if(point)showMissionHover(point,globeLibraryPointer.x,globeLibraryPointer.y,true);
           else hideMissionHover();
         });
+        globeViz.addEventListener('pointerdown',()=>{globeMissionFlightToken++},{passive:true});
         globeViz.addEventListener('pointermove',event=>{
           globeLibraryPointer={x:event.clientX,y:event.clientY};
           const bounds=globeViz.getBoundingClientRect();
@@ -737,8 +754,24 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     const campaignList=document.getElementById('campaignList'),campaignArchiveList=document.getElementById('campaignArchiveList');
     const campaignTabs=document.getElementById('campaignTabs'),campaignArchivePicker=document.getElementById('campaignArchivePicker');
     const campaignArchiveLauncher=document.getElementById('campaignArchiveLauncher');
+    const globeViewLauncher=document.getElementById('globeViewLauncher');
+    const globeStoryToggle=document.getElementById('globeStoryToggle');
+    const campaignStoryPanel=document.getElementById('mission');
+    const globeFocusBack=document.getElementById('globeFocusBack');
     if(!campaignList||!campaignArchiveList||!campaignTabs||!campaignArchivePicker)throw new Error('Campaign archive interface is unavailable.');
     const campaignChapterButtons=[];
+    function updateGlobeViewLink(){
+      if(globeViewLauncher){
+        const params=new URLSearchParams({view:'globe',campaign:activeCampaign.id});
+        if(activeCampaignMissionIndex>=0)params.set('mission',String(activeCampaignMissionIndex+1));
+        globeViewLauncher.href=`index.html?${params.toString()}#intel`;
+      }
+      if(globeFocusBack){
+        const params=new URLSearchParams({skipbrief:'1',campaign:activeCampaign.id});
+        if(activeCampaignMissionIndex>=0)params.set('mission',String(activeCampaignMissionIndex+1));
+        globeFocusBack.href=`index.html?${params.toString()}#intel`;
+      }
+    }
     function renderCampaignArchive(){
       campaignList.replaceChildren();campaignArchiveList.replaceChildren();campaignTabs.replaceChildren();campaignChapterButtons.length=0;
       campaigns.forEach(campaign=>{
@@ -806,12 +839,15 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       document.getElementById('campaignNetworkRight').textContent='SEPARATE STORY ARCHIVE';
       document.getElementById('campaignMapTitle').textContent=`${activeCampaign.title} // CAMPAIGN MAP`;
       document.getElementById('campaignMapNodeCount').textContent=`LOCAL STORY DATA // ${String(activeCampaign.nodes.length).padStart(2,'0')} NODES`;
+      setGlobeCountryLabel(`${activeCampaign.title.replace('OPERATION: ','')} // ${activeCampaign.nodes.length} CITY NODE${activeCampaign.nodes.length===1?'':'S'}`);
       globeCanvas.setAttribute('aria-label',`Peta interaktif ${activeCampaign.title}. Pilih node kampanye untuk membuka bab terkait. Tekan Enter atau Spasi untuk membuka node terdekat.`);
+      updateGlobeViewLink();
       updateGlobeLibrary();
     }
     function selectCampaign(id,returnFocus=null){
       const campaign=campaigns.find(item=>item.id===id);
       if(!campaign)throw new Error(`Unknown campaign archive: ${id}`);
+      globeMissionFlightToken++;
       activeCampaign=campaign;globeTargets=campaign.nodes;activeCampaignMissionIndex=-1;
       globePlaying=false;globeZoom=1;globePanX=0;globePanY=0;
       globeRotation=campaign.nodes[0].lon*Math.PI/180;currentGlobeRotation=globeRotation;
@@ -852,7 +888,6 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     const globeCoreChapterIndex=document.getElementById('globeCoreChapterIndex');
     const globeCorePrevious=document.getElementById('globeCorePrevious');
     const globeCoreNext=document.getElementById('globeCoreNext');
-    let activeCampaignMissionIndex=-1;
     let globeReturnFocus=globeCanvas;
     function projectGlobeTarget(target,cx,cy,radius){
       if(globeMode==='2d'){
@@ -893,17 +928,45 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       });
       return nearestAngle<.19?nearest:null;
     }
+    function transitionGlobeToMission(target){
+      if(!globeLibrary||globeMode!=='3d')return;
+      const flightToken=++globeMissionFlightToken;
+      const destination={lat:target.lat,lng:target.lon,altitude:1.45};
+      const currentView=globeLibrary.pointOfView();
+      const longitudeDelta=((target.lon-currentView.lng+540)%360)-180;
+      const sameLocation=Math.abs(target.lat-currentView.lat)<.5&&Math.abs(longitudeDelta)<.5;
+      if(globeReducedMotion||sameLocation){
+        globeLibrary.pointOfView(destination,globeReducedMotion?0:750);
+        refreshGlobeTileViewport();
+        return;
+      }
+      const travelAltitude=Math.max(currentView.altitude,3.8);
+      globeLibrary.pointOfView({altitude:travelAltitude},520);
+      window.setTimeout(()=>{
+        if(flightToken!==globeMissionFlightToken||globeMode!=='3d')return;
+        globeLibrary.pointOfView({lat:target.lat,lng:target.lon,altitude:travelAltitude},850);
+        refreshGlobeTileViewport();
+        window.setTimeout(()=>{
+          if(flightToken!==globeMissionFlightToken||globeMode!=='3d')return;
+          globeLibrary.pointOfView(destination,780);
+          refreshGlobeTileViewport();
+        },880);
+      },550);
+    }
     function renderCampaignChapter(index){
       const mission=activeCampaign.chapters[index];
       const target=mission&&globeTargets.find(location=>location.id===mission.city);
       if(!mission||!target)throw new Error(`Campaign chapter or city node not found: ${index}`);
       activeCampaignMissionIndex=index;
+      updateGlobeViewLink();
       globePlaying=false;updateGlobePlaybackControl();
       globeRotation=target.lon*Math.PI/180;currentGlobeRotation=globeRotation;
-      globePanX=0;globePanY=0;setGlobeZoom(1);
       if(globeLibrary&&globeMode==='3d'){
-        globeLibrary.pointOfView({lat:target.lat,lng:target.lon,altitude:2.05},650);
-        refreshGlobeTileViewport();
+        globeZoom=2.05/1.45;
+        globeCanvas.setAttribute('aria-valuetext',`${globeZoom.toFixed(1)}x zoom`);
+        transitionGlobeToMission(target);
+      }else{
+        globePanX=0;globePanY=0;setGlobeZoom(1);
       }
       setGlobeCountryLabel(`${target.name} // ${activeCampaign.title}`);
       globeCoreTitle.textContent=mission.title;
@@ -974,6 +1037,13 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     }
     globeCorePrevious.addEventListener('click',()=>showAdjacentCampaignMission(-1));
     globeCoreNext.addEventListener('click',()=>showAdjacentCampaignMission(1));
+    if(globeStoryToggle&&campaignStoryPanel){
+      globeStoryToggle.addEventListener('click',()=>{
+        const collapsed=document.getElementById('intel').classList.toggle('globe-story-collapsed');
+        globeStoryToggle.setAttribute('aria-expanded',String(!collapsed));
+        globeStoryToggle.innerHTML=`<span aria-hidden="true">${collapsed?'☰':'×'}</span> ${collapsed?'MISSION INDEX':'HIDE INDEX'}`;
+      });
+    }
     function selectGlobeCountry(clientX,clientY){
       const location=globeCoordinatesAt(clientX,clientY);
       if(!location)return;
@@ -1294,7 +1364,7 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
       if(globeLibrary){
         globeLibrary.width(globePanel.clientWidth).height(globePanel.clientHeight);
         const globeRenderer=globeLibrary.renderer&&globeLibrary.renderer();
-        if(globeRenderer&&globeRenderer.setPixelRatio)globeRenderer.setPixelRatio(Math.min(3,Math.max(1.5,(window.devicePixelRatio||1)*1.75)));
+        if(globeRenderer&&globeRenderer.setPixelRatio)globeRenderer.setPixelRatio(Math.min(3.5,Math.max(2,(window.devicePixelRatio||1)*2)));
       }
       if(globeReducedMotion)drawGlobe(0);
     });
@@ -1330,3 +1400,10 @@ const boot=document.getElementById('boot'),bootSkip=document.getElementById('boo
     let audioCtx,ambient,enabled=false;document.getElementById('sound').onclick=e=>{enabled=!enabled;e.target.textContent='SOUND: '+(enabled?'ON':'OFF');if(enabled){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();ambient=audioCtx.createOscillator();const g=audioCtx.createGain();ambient.frequency.value=58;ambient.type='sawtooth';g.gain.value=.018;ambient.connect(g).connect(audioCtx.destination);ambient.start()}else if(ambient){try{ambient.stop()}catch(error){}ambient=null;if(audioCtx){audioCtx.close();audioCtx=null}}};
     if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){window.addEventListener('mousemove',e=>{const x=(e.clientX-innerWidth/2)/innerWidth,y=(e.clientY-innerHeight/2)/innerHeight;document.querySelector('.hero-visual img').style.translate=(-x*8)+'px '+(-y*5)+'px';document.querySelector('.crosshair').style.translate=(x*12)+'px '+(y*12)+'px'})}
     document.querySelectorAll('.operator img,.feed img').forEach(image=>{image.loading='lazy';image.decoding='async'});
+    if(globeFocusMode||skipBootBriefing)finishBoot('intel',false);
+    if(globeFocusMode||skipBootBriefing){
+      const requestedMission=Number.parseInt(globeRouteParams.get('mission'),10)-1;
+      if(Number.isInteger(requestedMission)&&requestedMission>=0&&requestedMission<activeCampaign.chapters.length)renderCampaignChapter(requestedMission);
+    }
+    if(skipBootBriefing&&!globeFocusMode)document.getElementById('intel').scrollIntoView({block:'start'});
+    updateGlobeViewLink();
