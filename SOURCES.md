@@ -17,6 +17,7 @@ The bundled `assets/natural-earth-countries.js` has no version or conversion met
 - `assets/earth-night.jpg` and `assets/earth-topology.png`: bundled example textures distributed with the Three-globe project. Verify and preserve the upstream texture credits before commercial redistribution.
 - The local copy replaces remote CDN/runtime texture requests, so globe assets remain available without a third-party network request.
 - High-detail 3D satellite imagery is streamed as XYZ tiles from the [Esri World Imagery map service](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer). It requires an internet connection; the local globe texture remains available offline. The service reports imagery credits as: “Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community.” Tile coverage and resolution vary by location. Follow the [Esri service terms](https://goto.arcgisonline.com/maps/World_Imagery) when publishing or using the imagery.
+- The interactive globe requests imagery tiles up to level 21 and uses a higher renderer pixel ratio for sharper display. The source service offers higher levels in some places, but the available source imagery—not the configured tile maximum—ultimately limits actual detail.
 
 ## Project UI and artwork
 
