@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAUNT WOLF // Black Operations Division</title>
+  <meta name="theme-color" content="#090b09">
+  <link rel="icon" type="image/png" href="assets/Haunt Wolf Emblem.png">
+  <link rel="shortcut icon" type="image/png" href="assets/Haunt Wolf Emblem.png">
+  <link rel="apple-touch-icon" href="assets/Haunt Wolf Emblem.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="field-effects" aria-hidden="true"><div class="noise"></div><div class="scan-sweep"></div><div class="vignette-pulse"></div></div>
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+  <section class="boot" id="boot" role="dialog" aria-modal="true" aria-labelledby="bootTitle" aria-describedby="bootCaption">
+    <div class="boot-frame">
+      <div class="boot-topline">
+        <div class="boot-ident"><img src="assets/Haunt Wolf Emblem.png" alt=""><span><strong>HAUNT//WOLF</strong><small>INDEPENDENT CRISIS RESPONSE UNIT</small></span></div>
+        <div class="boot-top-state"><i></i><span>LOCAL BRIEFING // OFFLINE DATA</span></div>
+      </div>
+      <div class="boot-main">
+        <div class="boot-copy">
+          <div class="boot-overline">PRE-DEPLOYMENT BRIEF // SYSTEM INDEX</div>
+          <h1 class="boot-title" id="bootTitle">SELECT<span>SECTOR</span></h1>
+          <p class="boot-caption" id="bootCaption">Pilih sektor untuk langsung menuju bagian yang ingin kamu jelajahi. Setiap pilihan menyertakan panduan singkat; semua data di situs ini bersifat lokal dan simulasi.</p>
+          <div class="boot-console">
+            <div class="boot-console-head"><span>CORE ASSET CHECK</span><span id="bootStage" aria-live="polite">CHECKING LOCAL FILES</span></div>
+            <div class="boot-progress">
+              <div class="boot-progress-track" id="bootAssetProgress" role="progressbar" aria-label="Pemeriksaan aset lokal" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><i id="bootAssetTrack"></i></div>
+              <output id="bootPercent">0 / 18</output>
+            </div>
+            <p class="boot-asset-notice" id="bootAssetNotice" aria-live="polite">MEMERIKSA VISUAL UNIT, FEED ISR, DAN EMPAT BELAS FOTO UNTUK LIMA ARSIP KAMPANYE.</p>
+            <div class="boot-launch">
+              <div class="boot-launch-heading"><span>QUICK DEPLOY // SELECT SECTOR</span><span>01—05</span></div>
+              <div class="boot-sector-grid" role="group" aria-label="Pilih bagian situs untuk dibuka">
+                <button type="button" data-boot-destination="roster" aria-pressed="true"><span>01</span> PERSONNEL</button>
+                <button type="button" data-boot-destination="intel" aria-pressed="false"><span>02</span> INTELLIGENCE</button>
+                <button type="button" data-boot-destination="surveillance" aria-pressed="false"><span>03</span> SURVEILLANCE</button>
+                <button type="button" data-boot-destination="mission" aria-pressed="false"><span>04</span> MISSION LOG</button>
+                <button type="button" data-boot-destination="doctrine" aria-pressed="false"><span>05</span> DOSSIER</button>
+              </div>
+              <div class="boot-sector-brief" aria-live="polite">
+                <strong id="bootBriefTitle">PERSONNEL // ACTIVE ROSTER</strong>
+                <p id="bootBriefText">Lima operator aktif. Pilih kartu personel untuk membuka profil, spesialisasi, dan data callsign.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="boot-radar-wrap" aria-hidden="true">
+          <span class="boot-radar-label">SYSTEM INDEX // LOCAL</span>
+          <div class="boot-radar"></div><div class="boot-radar-sweep"></div><div class="boot-radar-cross"></div>
+          <i class="boot-radar-dot boot-dot-one"></i><i class="boot-radar-dot boot-dot-two"></i><i class="boot-radar-dot boot-dot-three"></i>
+          <span class="boot-radar-core"></span>
+          <div class="boot-radar-caption">FIELD ORIENTATION<b>5 SECTORS // SELECT ONE TO BEGIN</b></div>
+        </div>
+      </div>
+      <div class="boot-footerline"><span class="boot-simulation-label">LOCAL ASSET CHECK // NO NETWORK REQUIRED</span><button class="boot-skip" id="bootSkip" type="button" autofocus>OPEN PERSONNEL →</button></div>
+    </div>
+  </section>
+  <div class="grid-bg"></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#"><div class="mark"><img src="assets/Haunt Wolf Emblem.png" alt="Haunt Wolf emblem"></div><div><strong>HAUNT WOLF</strong><small>INDEPENDENT STRATEGIC CRISIS RESPONSE UNIT</small></div></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Buka navigasi"><span></span><span></span></button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Navigasi utama"><a href="#roster">PERSONNEL</a><a href="#intel">INTELLIGENCE</a><a href="#surveillance">SURVEILLANCE</a><a href="#mission">MISSIONS</a><a href="#doctrine">DOSSIER</a><div class="status"><i class="pulse"></i><span>NODE SECURE</span></div></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">INDEPENDENT ELITE TASK FORCE</div>
+          <h1>Haunt<span>Wolf</span></h1>
+          <p>Unit rahasia independen yang diberdayakan untuk menyelesaikan krisis tanpa jejak. Lima operator. Tidak ada sejarah resmi. Tidak ada eksistensi.</p>
+          <div class="coord"><div>GRID REF<b>47°12' N</b></div><div>UTC<b id="clock">00:00:00 Z</b></div><div>STATUS<b>ACTIVE</b></div></div>
+          <div class="hero-command-strip" aria-label="Unit overview">
+            <div><span>ROSTER</span><b>05 OPERATORS</b></div>
+            <div><span>SURVEILLANCE</span><b>03 FEEDS</b></div>
+            <div><span>CAMPAIGN ARCHIVES</span><b>05 SEPARATE STORIES</b></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/Ragged Night-Vision Operative.png" alt="Varko tactical operative">
+          <div class="hero-feed-label"><span>OPTIC FEED // 01</span><span><i></i> SECURE LINK</span></div>
+          <div class="crosshair"><i></i></div>
+          <div class="hero-target-tag"><span>VISUAL CONTACT</span><b>VARKO // HW-001</b></div>
+          <div class="hero-feed-readout"><span>FIELD STATUS <b>ACTIVE</b></span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></div>
+          <div class="vertical-id">WOLF // VARKO // ORIGIN UNKNOWN // HW-001</div>
+        </div>
+      </section>
+      <section id="roster" tabindex="-1">
+        <div class="section-head"><h2>Active Roster</h2><span>AUTHORIZED PERSONNEL // 05</span></div>
+        <div class="roster-strip"><span>PERSONNEL INDEX <b>HW / 01—05</b></span><span class="roster-strip-center"><i></i> ENCRYPTED PERSONNEL LINK</span><span>FIELD STATUS <b>05 / 05 ACTIVE</b></span></div>
+        <div class="roster">
+          <article class="operator" data-name="VARKO" data-rank="Master Chief Petty Officer // OR-9" data-role="Task Force Leader" data-specialist="Close-Quarters Assault / Mid-Range Combat" data-origin="[REDACTED]" data-status="FIELD ACTIVE" data-img="assets/Hooded Tactical Operative with Blue Lenses.png"><span class="number">01</span><div class="operator-hud" aria-hidden="true"><span>HW / PERSONNEL</span><span><i></i> SECURE</span></div><img src="assets/Ragged Night-Vision Operative.png" alt="Varko"><div class="operator-info"><small>OR-9 // COMMAND</small><h3>VARKO</h3><p class="operator-specialist">CLOSE-QUARTERS ASSAULT / MID-RANGE</p><p class="operator-function">TASK FORCE LEADER</p><div class="operator-link" aria-hidden="true"><span>ENCRYPTED UPLINK</span><i><b></b><b></b><b></b><b></b></i></div></div></article>
+          <article class="operator" data-name="U.K" data-rank="Warrant Officer // OR-8" data-role="Task Force Member" data-specialist="Reconnaissance / Assault" data-origin="[REDACTED]" data-status="FIELD ACTIVE" data-img="assets/Futuristic Tactical Soldier with Quad Optics.png"><span class="number">02</span><div class="operator-hud" aria-hidden="true"><span>HW / PERSONNEL</span><span><i></i> SECURE</span></div><img src="assets/Tactical Night Vision Operator.png" alt="UK"><div class="operator-info"><small>OR-8 // RECON</small><h3>U.K</h3><p class="operator-specialist">RECONNAISSANCE / ASSAULT</p><p class="operator-function">TASK FORCE MEMBER</p><div class="operator-link" aria-hidden="true"><span>ENCRYPTED UPLINK</span><i><b></b><b></b><b></b><b></b></i></div></div></article>
+          <article class="operator" data-name="PANTHER" data-rank="Master Sergeant // OR-8" data-role="Task Force Member" data-specialist="Reconnaissance Sniper" data-origin="[REDACTED]" data-status="FIELD ACTIVE" data-img="assets/Hooded Stealth Operator in Tactical Gear.png"><span class="number">03</span><div class="operator-hud" aria-hidden="true"><span>HW / PERSONNEL</span><span><i></i> SECURE</span></div><img src="assets/Potret Operatif Siluman Berkerudung.png" alt="Panther"><div class="operator-info"><small>OR-8 // ASSAULT</small><h3>PANTHER</h3><p class="operator-specialist">RECONNAISSANCE SNIPER</p><p class="operator-function">TASK FORCE MEMBER</p><div class="operator-link" aria-hidden="true"><span>ENCRYPTED UPLINK</span><i><b></b><b></b><b></b><b></b></i></div></div></article>
+          <article class="operator" data-name="D OCTOPUST" data-rank="OR-8" data-role="Special Air Service (SAS)" data-specialist="Intelligence / Reconnaissance" data-origin="[REDACTED]" data-status="FIELD ACTIVE" data-img="assets/Masked Tactical Operator in Dark Combat Gear.png"><span class="number">04</span><div class="operator-hud" aria-hidden="true"><span>HW / PERSONNEL</span><span><i></i> SECURE</span></div><img src="assets/Grim Masked Tactical Operative.png" alt="D Octopust"><div class="operator-info"><small>OR-8 // SPECIALIST</small><h3>D OCTOPUST</h3><p class="operator-specialist">INTELLIGENCE / RECON</p><p class="operator-function">SPECIAL AIR SERVICE (SAS)</p><div class="operator-link" aria-hidden="true"><span>ENCRYPTED UPLINK</span><i><b></b><b></b><b></b><b></b></i></div></div></article>
+          <article class="operator" data-name="ZQ" data-rank="Technical Warrant Officer // OR-7" data-role="Cyber Operations Specialist" data-specialist="Defensive Cyber Operations / Digital Forensics / Secure Communications" data-origin="[REDACTED]" data-status="CYBER SUPPORT // ACTIVE" data-img="assets/ZQ Cyber Operative.jpg" data-bio="Dikenal dengan callsign ZQ, ia adalah spesialis pertahanan siber dan dukungan teknis Haunt Wolf. Tenang, teliti, dan humoris kering, ZQ menjaga komunikasi tim tetap aman, membantu analisis forensik digital, dan memulihkan sistem pendukung operasi. Identitas serta riwayat dinasnya tetap dirahasiakan."><span class="number">05</span><div class="operator-hud" aria-hidden="true"><span>HW / CYBER</span><span><i></i> SECURE</span></div><img src="assets/ZQ Cyber Operative.jpg" alt="ZQ, cyber operations specialist"><div class="operator-info"><small>OR-7 // CYBER</small><h3>ZQ</h3><p class="operator-specialist">DEFENSIVE CYBER / DIGITAL FORENSICS</p><p class="operator-function">CYBER OPERATIONS SPECIALIST</p><div class="operator-link" aria-hidden="true"><span>SECURE SYSTEMS LINK</span><i><b></b><b></b><b></b><b></b></i></div></div></article>
+        </div>
+      </section>
+      <section class="intel" id="intel" tabindex="-1">
+        <div class="campaign-banner">
+          <div class="campaign-banner-copy"><small>HAUNT WOLF // SEPARATE CAMPAIGN ARCHIVES · 2026</small><h2>GLOBAL <span>OPERATIONS</span></h2><p>Lima arsip cerita yang berdiri sendiri. Pilih kampanye untuk memuat rute dan berkasnya saja—node dari cerita lain tidak akan tercampur di globe.</p></div>
+          <div class="campaign-banner-stats"><div><span>SEPARATE CAMPAIGNS</span><b>05 ARCHIVES</b></div><div><span>MAP MODES</span><b>2D / 3D · PAN · ZOOM</b></div><div><span>STORY DATA</span><b>LOCAL // FICTIONAL</b></div></div>
+        </div>
+        <div class="campaign-workspace">
+        <div class="intel-panel campaign-globe-panel"><div class="panel-title"><span id="campaignMapTitle">BLACK VEIL // CAMPAIGN GLOBE</span><span id="campaignMapNodeCount">LOCAL STORY DATA // 06 NODES</span></div>
+          <button type="button" class="campaign-archive-launcher" id="campaignArchiveLauncher" aria-expanded="false" aria-controls="campaignArchivePicker"><span class="campaign-magnifier" aria-hidden="true"></span><span><b>CAMPAIGN ARCHIVE</b><small>CHOOSE A SEPARATE STORY FILE</small></span><i>OPEN INDEX ↗</i></button>
+          <div class="campaign-archive-picker" id="campaignArchivePicker" hidden></div>
+          <div class="map globe-panel" id="globePanel" role="group" aria-label="Peta interaktif untuk kampanye terpilih. Geser untuk menggeser peta, gunakan roda mouse atau kontrol untuk zoom, dan pilih node untuk membuka detail."><div class="globe-widget">
+          <canvas class="globe-renderer" id="globeRenderer" aria-hidden="true"></canvas><div class="globe-library" id="globeViz" aria-hidden="true"></div><div class="globe-night-filter" aria-hidden="true"></div><canvas class="globe-canvas" id="globeCanvas" tabindex="0" role="button" aria-label="Globe kampanye Black Veil. Pilih node kota untuk membuka bab terkait. Tekan Enter atau Spasi untuk membuka node terdekat." aria-keyshortcuts="Enter Space"></canvas>
+          <div class="globe-controls" role="group" aria-label="Kontrol peta kampanye">
+            <button class="globe-control-button" id="globeZoomIn" type="button" aria-label="Perbesar peta" title="Perbesar">+</button>
+            <button class="globe-control-button" id="globeZoomOut" type="button" aria-label="Perkecil peta" title="Perkecil">−</button>
+            <button class="globe-control-button globe-mode-button" id="globeMode" type="button" aria-label="Ganti ke tampilan peta 2D" title="Ganti mode peta">3D</button>
+            <span class="globe-control-divider" aria-hidden="true"></span>
+            <button class="globe-control-button globe-direction" id="globeLeft" type="button" aria-label="Putar ke kiri" title="Putar ke kiri">←</button>
+            <button class="globe-control-button globe-play" id="globePlay" type="button" aria-pressed="false" aria-label="Putar globe" title="Putar globe">▶</button>
+            <button class="globe-control-button globe-direction" id="globeRight" type="button" aria-label="Putar ke kanan" title="Putar ke kanan">→</button>
+            <label class="globe-speed-control" for="globeSpeed"><span>KECEPATAN</span><input id="globeSpeed" type="range" min="0.25" max="3" step="0.25" value="1"><output id="globeSpeedValue" for="globeSpeed">1.0×</output></label>
+          </div>
+          <div class="globe-country-label" id="globeCountryLabel" aria-live="polite">BLACK VEIL // 06 CITY NODES</div>
+          <aside class="mission-hover-card" id="missionHoverCard" aria-hidden="true">
+            <div class="mission-hover-image"><img id="missionHoverImage" src="" alt=""><span id="missionHoverStatus">CHAPTER FILES</span></div>
+            <div class="mission-hover-copy"><small id="missionHoverCode">HW // 01</small><strong id="missionHoverTitle">MISSION TITLE</strong><b id="missionHoverLocation">LOCATION</b></div>
+          </aside>
+          <div class="globe-data" aria-hidden="true"><span id="globeProjectionLabel">3D // SATELLITE DETAIL ON ZOOM</span><span id="globeInteractionHint">DRAG // ZOOM // SELECT NODE</span></div>
+          <div class="globe-imagery-credit" role="note">Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community.</div>
+        </div><div class="globe-legend"><span><i></i> ACTIVE CAMPAIGN NODES</span><span>SELECT A NODE TO OPEN A CHAPTER</span><span>FICTIONAL // LOCAL DATA</span></div></div>
+        </div>
+        <div class="intel-panel campaign-story-panel" id="mission" tabindex="-1"><div class="panel-title"><span>CAMPAIGN ARCHIVE // SELECTED STORY</span><span id="campaignStoryCount">BLACK VEIL // 10 CHAPTERS</span></div>
+          <div class="campaign-tab-list" id="campaignTabs" role="tablist" aria-label="Pilih satu dari lima arsip kampanye"></div>
+          <div class="campaign-story-heading"><small id="campaignStoryClassification">CLASSIFIED CAMPAIGN</small><h2 id="campaignStoryTitle">OPERATION BLACK VEIL</h2><p id="campaignStorySummary"></p><b id="campaignStoryOutcome"></b></div>
+          <div class="campaign-list campaign-table" id="campaignList" role="tabpanel" aria-label="Bab dalam kampanye terpilih"></div>
+          <details class="campaign-archive"><summary id="campaignArchiveSummary">RECOVERED INTELLIGENCE // ARCHIVE FILES</summary><div class="campaign-archive-list" id="campaignArchiveList"></div></details>
+          <div class="mission-network"><div class="mission-network-head"><span id="campaignNetworkTitle">BLACK VEIL // NETWORK STATUS</span><b id="campaignNetworkStatus"><i></i> FICTIONAL ARCHIVE</b></div><div class="network-signal" aria-hidden="true"><i></i></div><div class="mission-network-foot"><span id="campaignNetworkLeft">LOCAL STORY DATA</span><span id="campaignNetworkCenter">06 CITY NODES</span><span id="campaignNetworkRight">NO LIVE NETWORK</span></div></div>
+        </div>
+        </div>
+      </section>
+      <section class="surveillance" id="surveillance" aria-labelledby="surveillance-title" tabindex="-1">
+        <div class="surveillance-heading"><div><small>INTELLIGENCE / ISR NETWORK</small><h2 id="surveillance-title">Persistent Surveillance</h2></div><div class="feed-status"><i></i><span>FEEDS // 03 ACTIVE</span></div></div>
+        <div class="surveillance-grid">
+          <figure class="feed feed-primary">
+            <img src="assets/Urban Satellite Recon.jpg" alt="Monochrome satellite view of an urban area">
+            <div class="feed-top"><span>SAT // 01 &nbsp; WIDE AREA</span><span class="recording"><i></i>REC</span></div>
+            <i class="feed-scanner" aria-hidden="true"></i><div class="feed-code" aria-hidden="true"><span>PACKET STREAM // A1</span><code>101010001011001001110010101001011001</code><code>001101101001011100100101101010011100</code><code>110010010110100101011001001011101010</code></div>
+            <div class="target-lock" aria-hidden="true"><span>TRACK 04 // SEARCHING</span></div>
+            <figcaption class="feed-bottom"><span class="feed-metric">GRID REF<b>47-N / SECTOR KAI</b></span><span class="feed-metric">TRACK CONFIDENCE<b>86.4%</b></span><span class="feed-metric">SENSOR<b>IR // ACTIVE</b></span></figcaption>
+          </figure>
+          <figure class="feed feed-side">
+            <img src="assets/Target Tracking Reticle.jpg" alt="Circular tracking reticle on a dark sensor display">
+            <div class="feed-top"><span>TRACK // 04</span><span>LOCK: HOLD</span></div>
+            <i class="feed-scanner" aria-hidden="true"></i><div class="feed-code" aria-hidden="true"><span>TELEMETRY // B4</span><code>01001101000111010100110110010101</code><code>10110100101100101101010010101010</code></div>
+            <div class="reticle-overlay" aria-hidden="true"><i class="reticle-core"></i></div>
+            <div class="feed-corners" aria-hidden="true"></div>
+            <figcaption class="feed-bottom"><span class="feed-metric">AZIMUTH<b>093.2°</b></span><span class="feed-metric">RANGE<b>7.42 KM</b></span></figcaption>
+          </figure>
+          <figure class="feed feed-side">
+            <img src="assets/Aerial Terrain Recon.jpg" alt="Aerial reconnaissance view of a remote mountain installation">
+            <div class="feed-top"><span>UAV // 02 &nbsp; TERRAIN</span><span>ALT 5,612 FT</span></div>
+            <i class="feed-scanner" aria-hidden="true"></i><div class="feed-code" aria-hidden="true"><span>DATA LINK // C9</span><code>10011010110100010111001010010101</code><code>01101001100011101001101001011010</code></div>
+            <div class="feed-corners" aria-hidden="true"></div>
+            <figcaption class="feed-bottom"><span class="feed-metric">GRID<b>34°14′ N / 69°47′ E</b></span><span class="feed-metric">STATUS<b>ANALYSIS READY</b></span></figcaption>
+          </figure>
+        </div>
+        <div class="surveillance-note"><span>OPTICAL / IR FUSION &nbsp;·&nbsp; ENCRYPTED RELAY</span><span>SIMULATED FEED // TRAINING ENVIRONMENT</span></div>
+      </section>
+      <section class="dossier" id="doctrine" tabindex="-1">
+        <div class="dossier-head"><div><small>CLASSIFIED DOSSIER // FEDERAL SECURITY ARCHIVE</small><h2>HAUNT WOLF</h2></div><div class="stamp">TOP SECRET // BLACK</div></div>
+        <div class="dossier-meta"><div>DESIGNATION<b>HAUNT WOLF</b></div><div>CLASSIFICATION<b>BLACK-LEVEL</b></div><div>UNIT STATUS<b>ACTIVE // 05 OPERATORS</b></div><div>AFFILIATION<b>FEDERAL MILITARY</b></div></div>
+        <div class="dossier-body">
+          <aside class="dossier-index">
+            <button class="active" data-page="origin">01 // THE ORIGIN</button>
+            <button data-page="mission-objectives">02 // MISSION</button>
+            <button data-page="command">03 // HIERARCHY</button>
+            <button data-page="patterns">04 // MOVEMENT</button>
+            <button data-page="personnel">05 // PERSONNEL</button>
+            <button data-page="ghost-doctrine">06 // GHOST DOCTRINE</button>
+            <button data-page="assessment">07 // ASSESSMENT</button>
+          </aside>
+          <div class="dossier-content">
+            <div class="dossier-readout" aria-hidden="true"><span id="dossierPageIndex">FILE 01 / 07</span><i><b id="dossierProgressBar"></b></i><span>ARCHIVE // READ ONLY</span></div>
+            <article class="dossier-page active" id="origin"><h3>01 // The Origin</h3><p>HAUNT WOLF dibentuk secara rahasia oleh Federasi sebagai respons terhadap meningkatnya ancaman keamanan yang tidak dapat ditangani melalui prosedur militer konvensional. Pembentukan unit berawal dari krisis lintas wilayah, kegagalan operasi berskala besar, infiltrasi organisasi bersenjata, dan situasi yang berpotensi mengancam stabilitas pemerintahan Federasi.</p><p>Dalam beberapa insiden, keterlibatan militer reguler berpotensi memperburuk keadaan secara politik maupun diplomatik. Atas dasar itu, unit operasional khusus dibentuk dengan mandat yang berbeda dari struktur militer utama: <strong>beroperasi tanpa ketergantungan langsung pada rantai komando yang dapat dipublikasikan</strong>.</p><p>Markas operasional, daftar personel, dan riwayat penugasan tidak sepenuhnya dipublikasikan. Bahkan, beberapa departemen pusat hanya memiliki informasi terbatas mengenai keberadaan dan aktivitas unit.</p></article>
+            <article class="dossier-page" id="mission-objectives"><h3>02 // Mission Objectives</h3><p>Tujuan utama HAUNT WOLF adalah menangani situasi krisis tingkat lanjut yang berada di luar kapasitas unit militer maupun badan keamanan reguler. Mandatnya mencakup ancaman strategis lintas-batas, keadaan darurat potensial konflik, insiden sensitif secara politik, dan operasi khusus yang tidak dapat dilaksanakan melalui prosedur militer standar.</p><p>Dalam kondisi tertentu, unit dipercaya ketika keterlibatan militer reguler harus dihindari demi menjaga stabilitas nasional. Wewenang tersebut tetap berada di bawah legitimasi Federasi, tetapi independensi operasionalnya tidak lazim dan hanya diketahui oleh segelintir pejabat dengan akses tertinggi.</p></article>
+            <article class="dossier-page" id="command"><h3>03 // Command Hierarchy</h3><p>HAUNT WOLF menggunakan sistem tingkatan berbasis <strong>NATO Non-Commissioned Officer (NCO)</strong>. Kepemimpinan dinilai melalui pengalaman operasional, kemampuan mengambil keputusan, dan kepercayaan internal—bukan semata kepangkatan perwira konvensional.</p><p>Rantai komando dirancang sederhana dan fleksibel. Setiap personel memiliki identitas operasional tersendiri, sementara identitas asli dan riwayat dinas disimpan terpisah atau tidak tersedia dalam arsip Federasi. Pergantian komando dapat terjadi berdasarkan kebutuhan operasional, tetapi mekanismenya tidak diketahui secara menyeluruh.</p></article>
+            <article class="dossier-page" id="patterns"><h3>04 // Operational Patterns</h3><p>Keberadaan HAUNT WOLF biasanya terindikasi setelah suatu insiden keamanan tidak biasa. Pergerakan mereka jarang tercatat melalui sistem pengerahan pasukan, permintaan logistik, atau jalur komunikasi komando umum.</p><p>Personel tidak teridentifikasi dapat terlihat di sekitar wilayah krisis. Situasi yang sebelumnya dikategorikan sebagai ancaman strategis dilaporkan telah terkendali sebelum unit militer reguler menerima instruksi pengerahan. Aktivitas bersifat sementara dan tidak mempertahankan kehadiran permanen di satu wilayah.</p><p>Setelah insiden dinyatakan selesai, personel tidak lagi dapat dilacak melalui jalur administrasi maupun komunikasi militer biasa.</p></article>
+            <article class="dossier-page" id="personnel"><h3>05 // Unknown Identities</h3><p>Federasi belum memiliki data personel HAUNT WOLF yang lengkap. Nama asli, nomor identitas militer, riwayat penugasan, dan status administratif sebagian besar personel tidak tersedia dalam basis data pusat. Beberapa identitas operasional tidak dapat dikaitkan dengan catatan militer mana pun.</p><p>Diduga unit memiliki sistem identifikasi internal yang sepenuhnya terpisah dari administrasi Federasi. Ketidaklengkapan data dapat menjadi konsekuensi kerahasiaan—atau salah satu aspek paling mengkhawatirkan dari keberadaan unit ini.</p></article>
+            <article class="dossier-page" id="ghost-doctrine"><h3>06 // The Ghost Doctrine</h3><p>Prinsip operasional HAUNT WOLF berpusat pada kerahasiaan, independensi, dan penyelesaian krisis. Mereka tidak dibentuk untuk memperoleh pengakuan publik, penghargaan militer, atau reputasi di antara unit reguler.</p><p>Serigala melambangkan kesabaran, pengamatan, disiplin kelompok, dan kemampuan bertahan dalam kondisi ekstrem. Kata <strong>Haunt</strong> menggambarkan keberadaan yang sulit dilacak dan hanya meninggalkan indikasi samar atas aktivitasnya.</p></article>
+            <article class="dossier-page" id="assessment"><h3>07 // Final Assessment</h3><p>Berdasarkan informasi yang tersedia, HAUNT WOLF dikategorikan sebagai unit operasional independen dengan tingkat kerahasiaan yang tidak lazim dalam struktur militer Federasi.</p><p>Keberadaan, jumlah personel, susunan kepemimpinan, dan cakupan mandat aktual unit masih belum dapat dipastikan secara menyeluruh. Tidak ada bukti cukup untuk menentukan apakah seluruh aktivitas yang dikaitkan dengan unit berasal dari satu organisasi yang sama.</p><div class="assessment"><strong>ASSESSMENT:</strong> UNIT DIANGGAP AKTIF SAMPAI TERDAPAT BUKTI YANG MENYATAKAN SEBALIKNYA.</div></article>
+          </div>
+        </div>
+        <div class="final-statement">WE KNOW THEY EXIST.<span>WE DON'T KNOW WHO THEY ARE.</span></div>
+      </section>
+    </main>
+    <footer><span>HAUNT WOLF // FEDERAL RECORDS: NO MATCH</span><button class="sound" id="sound">SOUND: OFF</button></footer>
+  </div>
+  <aside class="counterintel" id="counterIntel" aria-label="Fictional federation counter-intelligence monitor">
+    <div class="counter-head"><i></i><div class="counter-heading"><strong>COUNTER-INTEL // FEDERATION</strong><small>RECURRING IDENTITY SEARCHES</small></div><button class="counter-toggle" id="counterToggle" type="button" aria-expanded="true" aria-controls="counterBody">HIDE −</button></div>
+    <div class="counter-body" id="counterBody">
+      <div class="counter-mode"><span>MEMBER-STATE NETWORK</span><b>SIMULATED</b></div>
+      <div class="counter-attempt"><div><small id="counterSector">STATE // NORTH SECTOR</small><strong id="counterAction">PERSONNEL ARCHIVE SEARCH</strong></div><em id="counterResult">NO MATCH</em></div>
+      <div class="counter-spectrum" aria-hidden="true"><i></i></div>
+      <div class="counter-events" id="counterEvents">
+        <p><span>LAST TRACE</span><b>SEALED / UNRESOLVED</b></p>
+        <p><span>IDENTITY INDEX</span><b>NO RECORD FOUND</b></p>
+      </div>
+      <div class="counter-disclaimer">FICTIONAL STORY UI // NO SCANNING, ACCESS, OR NETWORK REQUESTS OCCUR</div>
+    </div>
+  </aside>
+  <section class="globe-data-core" id="globeDataCore" role="dialog" aria-modal="true" aria-labelledby="globeCoreTitle" aria-describedby="globeCoreBrief" aria-hidden="true">
+    <article class="globe-core-card">
+      <header class="globe-core-head">      <div class="globe-core-kicker"><i></i> CAMPAIGN RECORD // LOCAL DATA CORE</div><button class="globe-core-close" id="globeCoreClose" type="button">← BACK TO GLOBE</button></header>
+      <div class="globe-core-content">
+        <h2 class="globe-core-title" id="globeCoreTitle">REGION IDENTIFIED</h2>
+        <div class="globe-core-subtitle" id="globeCoreSubtitle">CITY // CAMPAIGN PHASE // NODE</div>
+        <div class="globe-core-media"><img id="globeCoreImage" src="" alt=""><div class="globe-core-media-tag">WIKIMEDIA COMMONS // LOCAL COPY</div></div>
+        <div class="globe-core-attribution" id="globeCoreAttributionWrap"><span>PHOTO CREDIT</span><a id="globeCoreAttribution" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">WIKIMEDIA COMMONS</a></div>
+        <div class="globe-core-stats"><div><span>CAMPAIGN CHAPTER</span><b id="globeCoreMatch">-- / 10</b></div><div><span>CITY NODE</span><b id="globeCoreNode">--</b></div><div><span>CASE STATUS</span><b id="globeCoreStatus">UNRESOLVED</b></div></div>
+        <div class="globe-core-personnel"><span>INVOLVED PERSONNEL</span><b id="globeCoreCast">--</b></div>
+        <div class="globe-core-brief"><small id="globeCoreBriefLabel">SIMULATED FIELD BRIEF // 01</small><p id="globeCoreBrief">No confirmed record found.</p></div>
+        <div class="globe-core-navigation" id="globeCoreNavigation" hidden><button type="button" id="globeCorePrevious">← PREVIOUS CHAPTER</button><span id="globeCoreChapterIndex">01 / 10</span><button type="button" id="globeCoreNext">NEXT CHAPTER →</button></div>
+        <div class="globe-core-log"><span>DATA MODE <b>FICTIONAL / LOCAL</b></span><span id="globeCoreCoords">COORD // --</span></div>
+      </div>
+      <div class="globe-core-foot">STORY INTERFACE ONLY // NO LIVE NEWS, COUNTRY SYSTEMS, OR NETWORKS ACCESSED</div>
+    </article>
+  </section>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true"><div class="modal-card"><button class="modal-close" id="close" type="button">CLOSE ×</button><img id="modalImg" src="assets/Hooded Tactical Operative with Blue Lenses.png" alt=""><div class="modal-copy"><span class="rank" id="modalRank"></span><h3 id="modalName"></h3><p class="operator-bio" id="modalBio" hidden></p><div class="facts"><div class="fact"><span>SPECIALIST</span><b id="modalSpecialist"></b></div><div class="fact"><span>FUNCTION</span><b id="modalRole"></b></div><div class="fact"><span>NATIONALITY</span><b id="modalOrigin"></b></div><div class="fact"><span>DEPLOYMENT</span><b id="modalStatus"></b></div></div></div></div></div>
+  <script src="assets/natural-earth-countries.js"></script>
+  <script src="assets/vendor/globe.gl.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
